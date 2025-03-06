@@ -1,5 +1,4 @@
 import { NestFactory } from '@nestjs/core';
-import { SerializeInterceptor } from '@nnpp/interceptors';
 import { setupApiServer } from '@nnpp/setup/setup-api-server';
 import { AppModule } from './app.module';
 import { config } from './config';
@@ -7,13 +6,11 @@ import { config } from './config';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  app.useGlobalInterceptors(new SerializeInterceptor());
-
   await setupApiServer({
     app,
     appConfig: {
-      appName: config.APP_NAME,
-      appPort: config.APP_PORT,
+      appName: config.app.name,
+      appPort: config.app.port,
       globalPrefix: 'api',
     },
     swaggerConfig: {

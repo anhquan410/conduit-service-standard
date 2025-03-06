@@ -10,11 +10,6 @@ interface DatabaseModuleOptions {
   dbName: string;
 }
 
-// dynamic module
-// forRoot => singleton
-// register
-// CallAPiModule.register({})
-
 @Global()
 @Module({})
 export class DatabaseModule {
