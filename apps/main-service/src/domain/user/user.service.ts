@@ -1,5 +1,6 @@
 import {
   Injectable,
+  Logger,
   NotFoundException,
   UnprocessableEntityException,
 } from '@nestjs/common';
@@ -9,13 +10,18 @@ import { User } from '@prisma/client';
 import { JwtService } from '@nestjs/jwt';
 import { config } from '../../config';
 import { LoginDto } from './dto/login.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Injectable()
 export class UserService {
+  private readonly logger: Logger;
+
   constructor(
     private readonly databaseService: DatabaseService,
     private readonly jwtService: JwtService,
-  ) {}
+  ) {
+    this.logger = new Logger(UserService.name);
+  }
 
   async createUser(data: CreateUserDto) {
     const [foundUserByEmail, foundUserByUsername] = await Promise.all([
@@ -47,6 +53,31 @@ export class UserService {
     }
 
     return foundUser;
+  }
+
+  async updateUserById(userId: number, data: UpdateUserDto) {
+    const foundUser = await this.findById(userId);
+    if (!foundUser) {
+      this.logger.warn(`User not found: ${userId}`);
+      throw new UnprocessableEntityException('User not found');
+    }
+
+    if (data.username) {
+      const foundUserByUsername = await this.findByUsername(data.username);
+      if (foundUserByUsername) {
+        throw new UnprocessableEntityException('Username already exists');
+      }
+    }
+
+    return this.databaseService.user.update({
+      where: { id: userId },
+      data: {
+        username: data.username,
+        password: data.password,
+        bio: data.bio,
+        image: data.image,
+      },
+    });
   }
 
   async findByEmail(email: string) {
