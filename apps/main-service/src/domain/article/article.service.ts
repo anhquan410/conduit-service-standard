@@ -61,7 +61,14 @@ export class ArticleService {
     });
   }
 
-  async findArticles(query: FindArticlesDto): Promise<Article[]> {
+  async findArticles(query: FindArticlesDto): Promise<
+    Prisma.ArticleGetPayload<{
+      include: {
+        author: true;
+        tagList: true;
+      };
+    }>[]
+  > {
     return this.databaseService.article.findMany({
       where: {
         AND: [
@@ -74,6 +81,10 @@ export class ArticleService {
       },
       take: query.limit,
       skip: query.offset,
+      include: {
+        author: true,
+        tagList: true,
+      },
     });
   }
 }
