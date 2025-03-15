@@ -25,6 +25,9 @@ export class EnvironmentVariables {
 
   @IsNotEmpty()
   DB_NAME: string;
+
+  @IsNotEmpty()
+  POSTMARK_API_TOKEN: string;
 }
 
 export function validate(config: Record<string, unknown>) {
@@ -59,5 +62,8 @@ export const config = {
     secret: process.env.JWT_SECRET ?? 'secret',
     expiresIn: process.env.JWT_EXPIRES_IN ?? '1d',
     issuer: process.env.JWT_ISSUER ?? 'issuer',
+  },
+  postmark: {
+    apiToken: process.env.POSTMARK_API_TOKEN,
   },
 };

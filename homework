@@ -1,0 +1,8 @@
+Create a cron service
+=> Friday 7PM weekly
+=> query how many new followers of an author in the recent week
+=> send email to that author
+
+job.consumer.ts => consume message from scheduler (railway scheduling)
+job.processor.ts => query how many authors
+=> in each author => query how many new followers

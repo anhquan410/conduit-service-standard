@@ -1,4 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
 import { IsOptional, IsString } from 'class-validator';
 
 export class FindArticlesDto {
@@ -27,12 +28,14 @@ export class FindArticlesDto {
     type: Number,
   })
   @IsOptional()
+  @Type(() => Number)
   limit: number;
 
   @ApiPropertyOptional({
     description: 'Offset',
     type: Number,
   })
+  @Type(() => Number)
   @IsOptional()
   offset: number;
 }

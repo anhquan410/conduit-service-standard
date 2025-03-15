@@ -11,6 +11,8 @@ import { JwtService } from '@nestjs/jwt';
 import { config } from '../../config';
 import { LoginDto } from './dto/login.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { NNPPPostmarkService } from '@nnpp/nnpp-postmark';
+import { emailTemplateMapper } from '../../common/constant';
 
 @Injectable()
 export class UserService {
@@ -19,6 +21,7 @@ export class UserService {
   constructor(
     private readonly databaseService: DatabaseService,
     private readonly jwtService: JwtService,
+    private readonly nnppPostmarkService: NNPPPostmarkService,
   ) {
     this.logger = new Logger(UserService.name);
   }
@@ -33,13 +36,35 @@ export class UserService {
       throw new UnprocessableEntityException('User already exists');
     }
 
-    return this.databaseService.user.create({
+    const newUser = await this.databaseService.user.create({
       data: {
         email: data.email,
         username: data.username,
         password: data.password,
       },
     });
+
+    try {
+      await this.nnppPostmarkService.sendTemplateEmail(
+        emailTemplateMapper.WELCOME_TEMPLATE,
+        {
+          username: newUser.username,
+          login_url: 'https://conduit.social/login',
+        },
+        newUser.email,
+        'van.pho@coachingworkspace.io',
+      );
+
+      this.logger.log(`[createUser] Email sent to ${newUser.email}`);
+    } catch (error) {
+      this.logger.error(
+        `[createUser] Error sending email to ${newUser.email}`,
+        error,
+      );
+      throw error;
+    }
+
+    return newUser;
   }
 
   async login(data: LoginDto) {

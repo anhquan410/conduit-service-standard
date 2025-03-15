@@ -9,6 +9,10 @@ import { FindArticlesDto } from './dto/find-articles.dto';
 export class ArticleService {
   constructor(private databaseService: DatabaseService) {}
 
+  // Date.now()
+  // title => slug => 1,2,3;
+  // table: sequence id, sequence
+
   private generateSlug = (title: string): string => {
     return slugify(title + '-' + Date.now());
   };

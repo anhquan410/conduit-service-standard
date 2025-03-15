@@ -26,6 +26,6 @@ export class ArticlesResponseWrapperDto {
     this.articles = articles.map((article) => {
       return new ArticleResponseWrapperDto(article);
     });
-    this.articlesCount = articles.length + 1;
+    this.articlesCount = articles.length;
   }
 }

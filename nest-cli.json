@@ -63,6 +63,15 @@
       "compilerOptions": {
         "tsConfigPath": "libs/constants/tsconfig.lib.json"
       }
+    },
+    "nnpp-postmark": {
+      "type": "library",
+      "root": "libs/nnpp-postmark",
+      "entryFile": "index",
+      "sourceRoot": "libs/nnpp-postmark/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/nnpp-postmark/tsconfig.lib.json"
+      }
     }
   }
 }
