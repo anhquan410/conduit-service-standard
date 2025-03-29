@@ -1,3 +1,4 @@
+import { NnppImageKitModule } from './../../../libs/nnpp-imagekit/src/nnpp-imagekit.module';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { DatabaseModule } from '@nnpp/database';
@@ -21,6 +22,12 @@ import { NNPPPostmarkModule } from '@nnpp/nnpp-postmark';
 
     NNPPPostmarkModule.forRoot({
       apiToken: config.postmark.apiToken,
+    }),
+
+    NnppImageKitModule.forRoot({
+      publicKey: config.imagekit.publicKey,
+      privateKey: config.imagekit.privateKey,
+      urlEndpoint: config.imagekit.urlEndpoint,
     }),
 
     DomainModule,

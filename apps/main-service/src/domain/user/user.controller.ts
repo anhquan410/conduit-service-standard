@@ -16,6 +16,7 @@ import { Identity } from '@nnpp/decorators/identity.decorator';
 import { User } from '@prisma/client';
 import { RequestLoginDto } from './dto/login.dto';
 import { RequestUpdateUserDto } from './dto/update-user.dto';
+import { NnppImagekitService } from '@nnpp/nnpp-imagekit';
 
 @ApiBearerAuth()
 @ApiTags('User')
@@ -23,7 +24,10 @@ import { RequestUpdateUserDto } from './dto/update-user.dto';
 export class UserController {
   private readonly logger: Logger;
 
-  constructor(private userService: UserService) {
+  constructor(
+    private userService: UserService,
+    private readonly nnppImagekitService: NnppImagekitService,
+  ) {
     this.logger = new Logger(UserController.name);
   }
 
@@ -97,5 +101,11 @@ export class UserController {
     );
     const token = await this.userService.generateJwt(user);
     return new UserResponseWrapperDto(updatedUser, token);
+  }
+
+  @Public()
+  @Get('/imagekit-auth')
+  getImagekitAuthenticationParameters() {
+    return this.nnppImagekitService.getAuthenticationParameters();
   }
 }

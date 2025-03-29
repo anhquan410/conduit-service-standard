@@ -19,6 +19,15 @@
         "tsConfigPath": "apps/main-service/tsconfig.app.json"
       }
     },
+    "@apps/cron-service": {
+      "type": "application",
+      "root": "apps/cron-service",
+      "entryFile": "cron",
+      "sourceRoot": "apps/cron-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/cron-service/tsconfig.app.json"
+      }
+    },
     "@nnpp/decorators": {
       "type": "library",
       "root": "libs/decorators",
@@ -71,6 +80,24 @@
       "sourceRoot": "libs/nnpp-postmark/src",
       "compilerOptions": {
         "tsConfigPath": "libs/nnpp-postmark/tsconfig.lib.json"
+      }
+    },
+    "nnpp-imagekit": {
+      "type": "library",
+      "root": "libs/nnpp-imagekit",
+      "entryFile": "index",
+      "sourceRoot": "libs/nnpp-imagekit/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/nnpp-imagekit/tsconfig.lib.json"
+      }
+    },
+    "cron-service": {
+      "type": "application",
+      "root": "apps/cron-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/cron-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/cron-service/tsconfig.app.json"
       }
     }
   }

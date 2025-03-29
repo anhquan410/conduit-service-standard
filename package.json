@@ -17,6 +17,7 @@
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:dev:main": "dotenv -e apps/main-service/.env -- nest start --watch @apps/main-service",
+    "start:dev:cron": "dotenv -e apps/cron-service/.env -- nest start --watch @apps/cron-service",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/apps/conduit-services/main",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
@@ -36,10 +37,12 @@
     "@nestjs/jwt": "^11.0.0",
     "@nestjs/platform-express": "^9.0.0",
     "@nestjs/swagger": "^8.0.7",
+    "@platohq/nestjs-imagekit": "^0.0.3",
     "@prisma/client": "^6.4.1",
     "bcrypt": "^5.1.1",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.1",
+    "imagekit": "^6.0.0",
     "postmark": "^4.0.5",
     "prisma": "^6.4.1",
     "reflect-metadata": "^0.1.13",
@@ -93,7 +96,12 @@
     ],
     "moduleNameMapper": {
       "^@nnpp/constants(|/.*)$": "<rootDir>/libs/constants/src/$1",
-      "^@nnpp/nnpp-postmark(|/.*)$": "<rootDir>/libs/nnpp-postmark/src/$1"
+      "^@nnpp/nnpp-postmark(|/.*)$": "<rootDir>/libs/nnpp-postmark/src/$1",
+      "^@nnpp/database(|/.*)$": "<rootDir>/libs/database/src/$1",
+      "^@nnpp/interceptors(|/.*)$": "<rootDir>/libs/interceptors/src/$1",
+      "^@nnpp/decorators(|/.*)$": "<rootDir>/libs/decorators/src/$1",
+      "^@nnpp/setup(|/.*)$": "<rootDir>/libs/setup/src/$1",
+      "^@nnpp/nnpp-imagekit(|/.*)$": "<rootDir>/libs/nnpp-imagekit/src/$1"
     }
   }
 }

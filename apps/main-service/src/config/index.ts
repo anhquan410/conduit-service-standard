@@ -66,4 +66,9 @@ export const config = {
   postmark: {
     apiToken: process.env.POSTMARK_API_TOKEN,
   },
+  imagekit: {
+    publicKey: process.env.IMAGEKIT_PUBLIC_KEY,
+    privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
+    urlEndpoint: process.env.IMAGEKIT_URL_ENDPOINT,
+  },
 };
